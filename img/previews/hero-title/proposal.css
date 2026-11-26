@@ -1,0 +1,26 @@
+/* Title proposals share the existing site identity and a single type family. */
+.title-study .hero{height:100svh;min-height:0;max-height:none;padding-top:126px;padding-bottom:96px}
+.title-study .hero-title{font-family:Inter,sans-serif;font-size:clamp(80px,9.3vw,144px);font-weight:600;font-style:normal;line-height:1.04;letter-spacing:-.065em;padding-block:.08em;width:max-content;max-width:100%;color:var(--ink)}
+.title-study .hero-title .reveal-text{font-family:inherit;font-size:1em;font-style:normal;font-weight:inherit;line-height:inherit;letter-spacing:inherit;margin:0;color:inherit;display:block;opacity:1;transform:none;clip-path:none;animation:none}
+.title-study .hero-title br{display:none}
+.title-study .hero-profile{opacity:1;animation:none}
+.title-study .background-object{visibility:visible;opacity:.54;animation:none}
+.title-study .background-object img{animation:none}
+.title-study .scroll-indicator .line::after{animation:none;transform:translateX(-65%)}
+.title-study.variant-b .hero-title{font-size:clamp(70px,7.9vw,122px);color:var(--accent);letter-spacing:-.06em;line-height:1.08}
+.title-study.variant-b .phrase{display:block;white-space:nowrap}
+.title-study.variant-b .phrase .reveal-text{display:inline}
+.title-study.variant-c .hero-title{font-size:clamp(84px,9.7vw,150px)}
+.title-study.variant-c .hero-title .lead{font-size:.35em;letter-spacing:-.025em;line-height:1.2;margin-bottom:.5em}
+.title-study.variant-c .meaning-group{display:block;color:var(--accent)}
+@media(max-width:600px){
+ .title-study .hero{padding:112px 5vw 76px}
+ .title-study .hero-title{font-size:15.1vw;letter-spacing:-.06em;line-height:1.05}
+ .title-study.variant-b .hero-title{font-size:15.1vw;line-height:1.05}
+ .title-study.variant-b .phrase{white-space:normal}
+ .title-study.variant-b .phrase .reveal-text{display:block}
+ .title-study.variant-c .hero-title{font-size:16.1vw}
+ .title-study.variant-c .hero-title .lead{font-size:.4em;margin-bottom:.6em}
+ .title-study .hero-profile{font-size:9px;letter-spacing:.09em;position:absolute;bottom:12px;left:0;margin-top:0}
+ .title-study .background-object{opacity:.45}
+}
