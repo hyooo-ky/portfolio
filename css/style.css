@@ -554,7 +554,6 @@ section {
 }
 
 .contact .section-title {
-  font-size: clamp(82px, 15.8vw, 250px);
   font-weight: 500;
   letter-spacing: -0.085em;
   margin-bottom: 35px;
@@ -1095,7 +1094,6 @@ body.theme-graphic {
     padding: 60px 0 70px;
   }
   .contact .section-title {
-    font-size: 22vw;
     margin-bottom: 24px;
   }
   .contact-link {
@@ -1387,7 +1385,6 @@ html[data-motion=off] .theme-editorial .hero-profile .type-char {
 }
 
 .theme-editorial .contact .section-title {
-  font-size: clamp(76px, 14.5vw, 230px);
   letter-spacing: -0.065em;
 }
 
@@ -1438,11 +1435,6 @@ html[data-motion=off] .theme-editorial .hero-profile .type-char {
   transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s;
 }
 
-@media (max-width: 600px) {
-  .theme-editorial .contact .section-title {
-    font-size: 20vw;
-  }
-}
 .theme-editorial .subtitle::before {
   width: 16px;
   height: 16px;
