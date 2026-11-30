@@ -1,5 +1,19 @@
 [
   {
+    "title": "POUR/POUR",
+    "category": "自主制作 / PWA",
+    "url": "https://pour-pour.pages.dev/",
+    "detailPage": "works/pour-pour/",
+    "img": "img/pour-pour/thumbnail.webp",
+    "roles": [
+      "企画",
+      "UI設計",
+      "デザイン",
+      "コーディング",
+      "ロゴ制作"
+    ]
+  },
+  {
     "title": "SHIGATSUSHA",
     "category": "RECRUIT SITE / WordPress",
     "url": "https://www.shigatsusya.jp/",
