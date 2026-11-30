@@ -1,4 +1,22 @@
 (() => {
+  // Returning through browser history preserves the overview's original scroll position.
+  const overview = new URL('../../', window.location.href);
+  let cameFromOverview = false;
+  try {
+    const previous = new URL(document.referrer);
+    cameFromOverview = previous.origin === overview.origin &&
+      [overview.pathname, overview.pathname + 'index.html'].includes(previous.pathname);
+  } catch {}
+  if (cameFromOverview && window.history.length > 1) {
+    document.querySelectorAll('.back-link, .return-row a').forEach(link => {
+      link.addEventListener('click', event => {
+        if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        window.history.back();
+      });
+    });
+  }
+
   const header = document.querySelector('.case-header');
   const progress = document.createElement('div');
   progress.className = 'reading-progress';
