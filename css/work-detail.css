@@ -40,5 +40,6 @@
 .screen-track:focus-visible{outline:2px solid var(--accent);outline-offset:6px}
 .screen-track .screen-link{width:min(90%,288px)}
 @media(max-width:1100px){.screen-track{grid-auto-columns:calc((100% - 2*var(--screen-gap))/2.2)}.screen-gallery-heading{align-items:center}}
-@media(max-width:600px){.screen-gallery-heading{display:block;margin-bottom:18px}.screen-navigation{justify-content:flex-end;margin-top:18px}.screen-track{--screen-gap:18px;grid-auto-columns:66.4%;padding-bottom:20px}.screen-track .screen-link{width:min(90%,224px)}.screen-track .screen-figure figcaption{max-width:none}.screen-step{width:40px;height:40px}.screen-position{min-width:56px}}
+/* Widen mobile captions; offset the image percentage to keep mockups at their existing size. */
+@media(max-width:600px){.screen-gallery-heading{display:block;margin-bottom:18px}.screen-navigation{justify-content:flex-end;margin-top:18px}.screen-track{--screen-gap:18px;grid-auto-columns:76%;padding-bottom:20px}.screen-track .screen-link{width:min(calc(90% * 66.4 / 76),224px)}.screen-track .screen-figure figcaption{max-width:none}.screen-step{width:40px;height:40px}.screen-position{min-width:56px}}
 
