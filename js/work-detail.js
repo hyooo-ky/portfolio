@@ -1,4 +1,49 @@
 (() => {
+  const track = document.querySelector('.screen-track');
+  const navigation = document.querySelector('.screen-navigation');
+  if (track && navigation) {
+    const previous = navigation.querySelector('.screen-previous');
+    const next = navigation.querySelector('.screen-next');
+    const position = navigation.querySelector('.screen-position');
+    const slides = [...track.querySelectorAll('.screen-figure')];
+    let scheduled = false;
+    const update = () => {
+      scheduled = false;
+      const max = track.scrollWidth - track.clientWidth;
+      navigation.hidden = max <= 2;
+      previous.disabled = track.scrollLeft <= 2;
+      next.disabled = track.scrollLeft >= max - 2;
+      const bounds = track.getBoundingClientRect();
+      const visible = slides.map((slide, index) => ({ index, bounds: slide.getBoundingClientRect() }))
+        .filter(slide => Math.min(slide.bounds.right, bounds.right) - Math.max(slide.bounds.left, bounds.left) > slide.bounds.width / 2);
+      if (visible.length) {
+        const first = visible[0].index + 1;
+        const last = visible[visible.length - 1].index + 1;
+        const label = (first === last ? first : `${first}–${last}`) + ` / ${slides.length}`;
+        if (position.textContent !== label) position.textContent = label;
+      }
+    };
+    const schedule = () => { if (!scheduled) { scheduled = true; requestAnimationFrame(update); } };
+    const move = (direction, edge) => {
+      let motionOff = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      try { motionOff ||= localStorage.getItem('portfolio-motion') === 'off'; } catch {}
+      const step = slides.length > 1 ? slides[1].getBoundingClientRect().left - slides[0].getBoundingClientRect().left : track.clientWidth;
+      const left = edge === 'start' ? 0 : edge === 'end' ? track.scrollWidth - track.clientWidth : track.scrollLeft + direction * step;
+      track.scrollTo({ left, behavior: motionOff ? 'auto' : 'smooth' });
+    };
+    previous.addEventListener('click', () => move(-1));
+    next.addEventListener('click', () => move(1));
+    track.addEventListener('scroll', schedule, { passive: true });
+    track.addEventListener('keydown', event => {
+      if (event.target !== track) return;
+      if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+      event.preventDefault();
+      move(event.key === 'ArrowLeft' ? -1 : 1, event.key === 'Home' ? 'start' : event.key === 'End' ? 'end' : undefined);
+    });
+    if ('ResizeObserver' in window) new ResizeObserver(schedule).observe(track);
+    else window.addEventListener('resize', schedule);
+    update();
+  }
   const dialog = document.querySelector('.screen-dialog');
   if (!dialog || typeof dialog.showModal !== 'function') return;
   const image = dialog.querySelector('.expanded-screen');
