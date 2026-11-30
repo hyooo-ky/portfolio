@@ -1,4 +1,26 @@
 (() => {
+  const header = document.querySelector('.case-header');
+  const progress = document.createElement('div');
+  progress.className = 'reading-progress';
+  progress.setAttribute('aria-hidden', 'true');
+  document.body.append(progress);
+  let readingFrame = 0;
+  const updateReading = () => {
+    readingFrame = 0;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const fraction = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    header?.classList.toggle('is-scrolled', window.scrollY > 30);
+    progress.style.transform = `scaleX(${fraction})`;
+  };
+  const scheduleReading = () => {
+    if (!readingFrame) readingFrame = requestAnimationFrame(updateReading);
+  };
+  window.addEventListener('scroll', scheduleReading, { passive: true });
+  window.addEventListener('resize', scheduleReading, { passive: true });
+  window.addEventListener('pageshow', scheduleReading);
+  if ('ResizeObserver' in window) new ResizeObserver(scheduleReading).observe(document.documentElement);
+  updateReading();
+
   const track = document.querySelector('.screen-track');
   const navigation = document.querySelector('.screen-navigation');
   if (track && navigation) {
