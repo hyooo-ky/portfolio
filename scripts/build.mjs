@@ -19,6 +19,12 @@ try {
     if (!['https:', 'http:'].includes(new URL(work.url).protocol)) {
       throw new Error(`Work ${i + 1}: URL must start with https:// or http://.`);
     }
+    if (work.detailPage !== undefined) {
+      if (typeof work.detailPage !== 'string' || !/^works\/[a-z0-9-]+\/$/.test(work.detailPage)) {
+        throw new Error(`Work ${i + 1}: detailPage must be a local works page.`);
+      }
+      await access(path.join(root, work.detailPage, 'index.html'));
+    }
     if (!/^img\/(?!.*(?:^|\/)\.\.(?:\/|$))[^\\?#]+$/.test(work.img)) {
       throw new Error(`Work ${i + 1}: image must be a local file under img/.`);
     }
@@ -41,11 +47,14 @@ try {
     const tags = (work.roles ?? []).length
       ? `<ul class="work-tags" aria-label="担当範囲">${work.roles.map(role => `<li class="work-tag">${escape(role)}</li>`).join('')}</ul>`
       : '';
-    const link = work.archiveImage
+    const link = work.detailPage
+      ? `href="${escape(work.detailPage)}"`
+      : work.archiveImage
       ? `href="${escape(work.archiveImage)}" data-preview-image="${escape(work.archiveImage)}" data-preview-title="${title}" aria-haspopup="dialog"`
       : `href="${url}"`;
+    const target = work.detailPage ? '' : ' target="_blank" rel="noopener noreferrer"';
     return `                    <article class="work-item">
-                        <a ${link} target="_blank" rel="noopener noreferrer" class="work-link">
+                        <a ${link}${target} class="work-link">
                             <div class="work-image-container">
                                 <div class="work-image-frame">
                                     <img src="${img}" alt="${title}" loading="lazy">
@@ -87,11 +96,29 @@ try {
     <!-- japanese-font:end -->`);
   await writeFile(indexPath, result);
 
+  for (const work of works.filter(work => work.detailPage)) {
+    const detailPath = path.join(root, work.detailPage, 'index.html');
+    let detail = await readFile(detailPath, 'utf8');
+    const visibleText = detail.slice(detail.indexOf('<body'))
+      .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '')
+      .replace(/<!--[\s\S]*?-->/g, '').replace(/<[^>]+>/g, '');
+    const characters = [...new Set(visibleText.match(/[^\x00-\x7f\s]/gu) ?? [])].sort().join('');
+    const detailFontUrl = escape(fontBase + (encodeURIComponent(characters).length <= 6000 ? '&text=' + encodeURIComponent(characters) : ''));
+    if (detail.split('<!-- japanese-font:start -->').length !== 2 || detail.split('<!-- japanese-font:end -->').length !== 2) {
+      throw new Error(`${work.detailPage}: Japanese font markers are missing.`);
+    }
+    detail = detail.replace(/<!-- japanese-font:start -->[\s\S]*?<!-- japanese-font:end -->/, `<!-- japanese-font:start -->
+    <link rel="preload" as="style" href="${detailFontUrl}" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="${detailFontUrl}"></noscript>
+    <!-- japanese-font:end -->`);
+    await writeFile(detailPath, detail);
+  }
+
   if (!process.argv.includes('--works-only')) {
     const dist = path.join(root, 'dist');
     await rm(dist, { recursive: true, force: true });
     await mkdir(dist, { recursive: true });
-    for (const name of ['index.html', 'css', 'js', 'img', 'fonts']) {
+    for (const name of ['index.html', 'css', 'js', 'img', 'fonts', 'works']) {
       await cp(path.join(root, name), path.join(dist, name), { recursive: true });
     }
   }
