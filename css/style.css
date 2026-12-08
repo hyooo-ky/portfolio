@@ -34,7 +34,7 @@ body {
 }
 
 body {
-  --paper:#f0efe9;
+  --paper:#eef0f3;
   --ink:#151515;
   --muted:#66675f;
   --line:#c9c9bf;
@@ -1580,7 +1580,7 @@ html[data-motion=off] .motion-toggle-thumb {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: color-mix(in srgb, var(--paper) 94%, transparent);
+  background: color-mix(in srgb, var(--paper) 70%, transparent);
   backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--line);
   opacity: 0;
