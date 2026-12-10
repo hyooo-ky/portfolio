@@ -51,5 +51,5 @@
 .pro-features p{margin-top:5px;font-size:12px;line-height:2;color:var(--muted)}
 
 /* Shared back links use a decorative CSS chevron. */
-.back-link,.return-row a{display:inline-flex;align-items:center;gap:10px;margin-left:-4px}
-.back-link::before,.return-row a::before{content:"";width:7px;height:7px;flex-shrink:0;border-left:1px solid currentColor;border-bottom:1px solid currentColor;transform:translateY(2px) rotate(45deg)}
+.back-link,.return-row a{display:inline-flex;align-items:center;gap:10px;margin-left:-8px}
+.back-link::before,.return-row a::before{content:"";width:7px;height:7px;flex-shrink:0;border-left:1px solid currentColor;border-bottom:1px solid currentColor;transform:translateY(1px) rotate(45deg)}
