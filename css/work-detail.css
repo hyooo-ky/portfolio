@@ -43,3 +43,9 @@
 /* Widen mobile captions; offset the image percentage to keep mockups at their existing size. */
 @media(max-width:600px){.screen-gallery-heading{display:block;margin-bottom:18px}.screen-navigation{justify-content:flex-end;margin-top:18px}.screen-track{--screen-gap:18px;grid-auto-columns:76%;padding-bottom:20px}.screen-track .screen-link{width:min(calc(90% * 66.4 / 76),224px)}.screen-track .screen-figure figcaption{max-width:none}.screen-step{width:40px;height:40px}.screen-position{min-width:56px}}
 
+/* Pro plan details follow the existing two-column story layout. */
+.pro-section{padding-bottom:0}
+.pro-features{list-style:none;margin:28px 0 0;padding:0;border-top:1px solid var(--line)}
+.pro-features li{padding:16px 0;border-bottom:1px solid var(--line)}
+.pro-features h3{font-size:15px;font-weight:500;letter-spacing:-.025em;line-height:1.7}
+.pro-features p{margin-top:5px;font-size:12px;line-height:2;color:var(--muted)}
