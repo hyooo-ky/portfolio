@@ -53,9 +53,37 @@
 		]
 	}
 	</script>
+	<style>
+		.skip-link {
+			position: fixed;
+			z-index: 1000;
+			top: max(12px, env(safe-area-inset-top));
+			left: max(12px, env(safe-area-inset-left));
+			padding: 12px 16px;
+			border-radius: 6px;
+			background: #fff;
+			color: #151515;
+			font-size: 1rem;
+			font-weight: 600;
+		}
+		.skip-link:not(:focus) {
+			width: 1px;
+			height: 1px;
+			padding: 0;
+			overflow: hidden;
+			clip-path: inset(50%);
+			white-space: nowrap;
+		}
+		.skip-link:focus {
+			outline: 2px solid #151515;
+			outline-offset: 2px;
+			box-shadow: 0 0 0 2px #fff;
+		}
+	</style>
 </head>
 
 <body class="theme-editorial">
+	<a class="skip-link" href="#main">本文へ移動</a>
 	<div id="cursor-follower">
 	</div>
 	<header class="header">
@@ -78,7 +106,7 @@
 		</div>
 	</header>
     <button type="button" class="motion-toggle" aria-label="アニメーション" aria-pressed="true" hidden><span class="motion-toggle-star" aria-hidden="true"></span><span class="motion-toggle-track" aria-hidden="true"><span class="motion-toggle-thumb"></span></span></button>
-	<main>
+	<main id="main" tabindex="-1">
 		<section id="hero" class="hero">
 		<p class="subtitle">PORT<br>FOLIO</p>
 <div class="background-object" aria-hidden="true"><img src="img/web-scene-fallback.svg?v=names19" alt="" width="800" height="800"></div>
