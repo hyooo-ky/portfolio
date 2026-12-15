@@ -102,11 +102,26 @@
       close.focus({ preventScroll: true });
     });
   });
-  close.addEventListener('click', () => dialog.close());
+  function closePreview(event) {
+    const link = trigger;
+    if (link && (event.detail > 0 || event.pointerType)) {
+      const previous = link.style.outline;
+      const restore = () => {
+        link.style.outline = previous;
+        link.removeEventListener('blur', restore);
+        link.removeEventListener('keydown', restore);
+      };
+      link.style.outline = 'none';
+      link.addEventListener('blur', restore);
+      link.addEventListener('keydown', restore);
+    }
+    dialog.close();
+  }
+  close.addEventListener('click', closePreview);
   dialog.addEventListener('click', event => {
     if (event.target !== dialog) return;
     const bounds = dialog.getBoundingClientRect();
-    if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
+    if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) closePreview(event);
   });
   dialog.addEventListener('close', () => {
     document.body.classList.remove('dialog-open');
