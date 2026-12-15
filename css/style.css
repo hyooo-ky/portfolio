@@ -1549,7 +1549,7 @@ html[data-motion=off] .background-object {
 
 @media (max-width: 600px) {
   .motion-toggle {
-    bottom: calc(52px + env(safe-area-inset-bottom, 0px));
+    bottom: calc(84px + env(safe-area-inset-bottom, 0px));
     height: 40px;
     padding: 0 12px 0 14px;
     gap: 5px;
