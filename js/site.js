@@ -76,23 +76,11 @@ if(dialog && typeof dialog.showModal==='function'){
     dialog.querySelector('.work-preview-scroll').scrollTop=0;
     document.documentElement.classList.add('preview-open');
   });
-  function closePreview(event) {
-    const link = opener;
-    if (link && (event.detail > 0 || event.pointerType)) {
-      const previous = link.style.outline;
-      const restore = () => {
-        link.style.outline = previous;
-        link.removeEventListener('blur', restore);
-        link.removeEventListener('keydown', restore);
-      };
-      link.style.outline = 'none';
-      link.addEventListener('blur', restore);
-      link.addEventListener('keydown', restore);
-    }
+  function closePreview() {
     dialog.close();
   }
   dialog.querySelector('button').addEventListener('click',closePreview);
-  dialog.addEventListener('click',e=>{const r=dialog.getBoundingClientRect();if(e.target===dialog&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))closePreview(e);});
+  dialog.addEventListener('click',e=>{const r=dialog.getBoundingClientRect();if(e.target===dialog&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))closePreview();});
   dialog.addEventListener('close',()=>{document.documentElement.classList.remove('preview-open');image.removeAttribute('src');opener?.focus({preventScroll:true});});
 }
 

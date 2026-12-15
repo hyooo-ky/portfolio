@@ -1,0 +1,4 @@
+/* Suppress Safari tap highlights and pointer-only focus rings.
+   The existing :focus-visible styles still apply for keyboard navigation. */
+:root { -webkit-tap-highlight-color: transparent; }
+:root[data-focus-input="pointer"] :focus { outline: none; }
