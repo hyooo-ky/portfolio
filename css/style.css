@@ -315,7 +315,12 @@ section {
 }
 
 .works {
-  padding: 95px 0 130px;
+  --works-top: 95px;
+  padding: var(--works-top) 0 130px;
+}
+
+#works {
+  scroll-margin-top: calc(-1 * var(--works-top));
 }
 
 .section-title {
@@ -1020,7 +1025,8 @@ body.theme-graphic {
     font-size: 18px;
   }
   .works {
-    padding: 55px 0 70px;
+    --works-top: 55px;
+    padding-bottom: 70px;
   }
   .section-title {
     font-size: 42px;
@@ -1321,12 +1327,12 @@ html:not([data-motion=off]) .hero-profile {
 }
 /* A little breathing room for the construction sequence before Works. */
 .theme-editorial .works {
-  padding-top: clamp(240px, 28vh, 340px);
+  --works-top: clamp(240px, 28vh, 340px);
 }
 
 @media (max-width: 600px) {
   .theme-editorial .works {
-    padding-top: 230px;
+    --works-top: 230px;
   }
 }
 .theme-editorial .work-category {
