@@ -7,14 +7,6 @@
   src: url(../fonts/inter-latin.woff2) format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
-@font-face {
-  font-family: "Cormorant Garamond";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url(../fonts/cormorant-garamond-latin.woff2) format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
 * {
   box-sizing: border-box;
 }
@@ -40,7 +32,6 @@ body {
   --line:#c9c9bf;
   --accent:#343bff;
   --panel:#e3e3db;
-  --serif:"Cormorant Garamond",Georgia,serif;
 }
 
 a {
@@ -189,12 +180,6 @@ section {
 }
 
 .hero-title .reveal-text:nth-of-type(2) {
-  font-family: var(--serif);
-  font-style: italic;
-  font-weight: 400;
-  font-size: 1.12em;
-  line-height: 0.9;
-  letter-spacing: -0.045em;
   color: var(--accent);
 }
 
@@ -358,7 +343,7 @@ section {
 }
 
 .work-image-container {
-  aspect-ratio: 16/9;
+  aspect-ratio: 16 / 9;
   position: relative;
   overflow: hidden;
   background: var(--panel);
@@ -982,9 +967,6 @@ body.theme-graphic {
     line-height: 0.96;
     letter-spacing: -0.075em;
   }
-  .hero-title .reveal-text:nth-of-type(2) {
-    line-height: 0.94;
-  }
   .hero-profile {
     font-size: 9px;
     letter-spacing: 0.09em;
@@ -1439,8 +1421,8 @@ html[data-motion=off] .theme-editorial .hero-profile .type-char {
   flex-shrink: 0;
   border-radius: 0;
   background: var(--accent);
-  -webkit-mask: url("../img/star-eight.svg") center/contain no-repeat;
-  mask: url("../img/star-eight.svg") center/contain no-repeat;
+  -webkit-mask: url("../img/star-eight.svg") center / contain no-repeat;
+  mask: url("../img/star-eight.svg") center / contain no-repeat;
 }
 
 @media (max-width: 600px) {
@@ -1486,8 +1468,8 @@ html[data-motion=off] .theme-editorial .hero-profile .type-char {
   width: 18px;
   height: 18px;
   background: currentColor;
-  -webkit-mask: url("../img/star-eight.svg") center/contain no-repeat;
-  mask: url("../img/star-eight.svg") center/contain no-repeat;
+  -webkit-mask: url("../img/star-eight.svg") center / contain no-repeat;
+  mask: url("../img/star-eight.svg") center / contain no-repeat;
   transform: rotate(var(--star-angle, 0deg));
 }
 
